@@ -26,15 +26,17 @@
       --muted: #7A5F58;
       --line: #E8D5CC;
       --card: #FFFCFB;
-      --coral: #E8573F;
+      --coral: #CF3D2C;
       --coral-deep: #CF3D2C;
       --coral-soft: #FDE4DE;
       --teal: #1A6F68;
       --teal-soft: #D8F1ED;
-      --gold: #B57F18;
+      --gold: #8A6410;
       --gold-soft: #F8E9C4;
-      --green: #1B8A62;
+      --green: #14684A;
       --green-soft: #D6F3E6;
+      --focus: #CF3D2C;
+      --t12: 12px; --t14: 14px; --t16: 16px; --t20: 20px; --t36: 36px;
       --shadow: 0 10px 28px rgba(42, 24, 20, 0.07);
       --radius: 20px;
       --space: 8px;
@@ -52,11 +54,15 @@
         radial-gradient(700px 420px at 90% 110%, #F8C9C2 0%, transparent 46%),
         var(--bg);
       min-height: 100dvh;
-      padding: calc(12px + var(--safe-t)) 16px calc(168px + var(--safe-b));
+      padding: calc(12px + var(--safe-t)) 16px calc(72px + var(--safe-b));
     }
-    body.has-live { padding-bottom: calc(268px + var(--safe-b)); }
-    body.has-live.no-buys { padding-bottom: calc(210px + var(--safe-b)); }
+    body.has-live { padding-bottom: calc(256px + var(--safe-b)); }
+    body.has-live.no-buys { padding-bottom: calc(200px + var(--safe-b)); }
     body.has-live.no-buys .footer { display: none; }
+    body.summary-open { padding-bottom: calc(168px + var(--safe-b)); }
+    body.has-live.summary-open { padding-bottom: calc(300px + var(--safe-b)); }
+    body.has-live.no-buys.summary-open { padding-bottom: calc(200px + var(--safe-b)); }
+    body.has-live > .form-card { margin-bottom: 96px; }
     button, input, summary { font-family: inherit; }
     button { cursor: pointer; border: 0; background: none; color: inherit; }
     h1, h2, h3, p { margin: 0; }
@@ -77,8 +83,8 @@
       font-size: 24px;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
-    .brand .sub { color: var(--muted); font-size: 13px; font-weight: 500; margin-top: 2px; }
+    .brand h1 { font-size: var(--t20); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .brand .sub { color: var(--muted); font-size: var(--t12); font-weight: 500; margin-top: 2px; }
     .rate-chip {
       background: var(--card);
       border: 1px solid var(--line);
@@ -89,8 +95,8 @@
       min-height: 48px; justify-content: center;
       max-width: 54%;
     }
-    .rate-chip strong { font-size: 13.5px; font-weight: 800; }
-    .rate-chip span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .rate-chip strong { font-size: var(--t14); font-weight: 800; }
+    .rate-chip span { font-size: var(--t12); color: var(--muted); font-weight: 500; }
     .rate-chip.stale strong { color: var(--coral); }
 
     .card {
@@ -115,32 +121,33 @@
       background: #FFFBFA;
       border-radius: 14px;
       padding: 13px 14px;
-      font-size: 16px;
+      font-size: var(--t16);
       font-weight: 600;
       color: var(--ink);
-      outline: none;
       transition: border-color .18s, box-shadow .18s;
     }
-    input:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(232,87,63,0.14); }
+    input:focus { border-color: var(--focus); }
     .price-wrap { position: relative; }
     .price-wrap .unit {
       position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
-      font-weight: 800; font-size: 20px; color: var(--muted);
+      font-weight: 800; font-size: var(--t20); color: var(--muted);
     }
     .price-wrap input {
-      text-align: right; font-size: 26px; font-weight: 800;
+      text-align: right; font-size: var(--t20); font-weight: 800;
       padding: 12px 16px 12px 48px; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
     }
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      min-height: 42px; min-width: 50px; padding: 7px 11px;
+      min-height: 44px; min-width: 44px; padding: 8px 12px;
       border-radius: 999px; background: #FFF4EE;
       border: 1.5px solid var(--line);
-      font-weight: 700; font-size: 14px;
+      font-weight: 700; font-size: var(--t14);
       transition: transform .15s, background .15s, color .15s, border-color .15s, box-shadow .15s;
     }
-    .chip.on { background: var(--coral); color: #fff; border-color: var(--coral); box-shadow: 0 4px 12px rgba(232,87,63,0.28); }
+    .chip.on { background: #CF3D2C; color: #fff; border-color: #CF3D2C; box-shadow: 0 4px 12px rgba(207,61,44,0.28); }
+    .chip.more { border-style: dashed; }
     .chip.suggest {
       background: #FFF8F0; border-color: #E8C99A; color: var(--ink);
     }
@@ -154,27 +161,31 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; padding: 8px 2px 2px; min-height: 48px;
     }
-    .toggle-row .t-text { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+    .toggle-row .t-text { font-weight: 700; font-size: var(--t14); line-height: 1.35; }
     .toggle-row .t-hint { font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
     .switch {
-      width: 52px; height: 32px; border-radius: 999px;
-      background: #E9DCD6; position: relative; flex-shrink: 0;
+      width: 52px; height: 44px; border-radius: 999px;
+      background: transparent; position: relative; flex-shrink: 0;
+    }
+    .switch::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 6px;
+      height: 32px; border-radius: 999px; background: #E9DCD6;
       transition: background .22s;
     }
     .switch::after {
-      content: ""; position: absolute; top: 3px; left: 3px;
+      content: ""; position: absolute; top: 9px; left: 3px;
       width: 26px; height: 26px; border-radius: 50%; background: #fff;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
       transition: transform .22s cubic-bezier(.2,.8,.2,1);
     }
-    .switch.on { background: var(--teal); }
+    .switch.on::before { background: var(--teal); }
     .switch.on::after { transform: translateX(20px); }
 
     .cam-row { margin: 4px 0 8px; }
     .cam-btn {
-      width: 100%; min-height: 46px; border-radius: 14px;
+      width: 100%; min-height: 44px; border-radius: 14px;
       border: 1.5px dashed #E2B8A8; background: #FFF7F3;
-      font-weight: 700; font-size: 14.5px;
+      font-weight: 700; font-size: var(--t14);
       display: flex; align-items: center; justify-content: center; gap: 8px;
       transition: transform .15s, background .15s, border-color .15s;
     }
@@ -182,7 +193,7 @@
     .ocr-status {
       display: none; margin-top: 10px; padding: 12px 14px;
       border-radius: 14px; background: var(--gold-soft);
-      font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--ink);
+      font-size: var(--t14); font-weight: 600; line-height: 1.45; color: var(--ink);
       align-items: center; gap: 10px;
     }
     .ocr-status.show { display: flex; }
@@ -203,21 +214,21 @@
       background: var(--teal-soft); color: var(--teal);
       border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700;
     }
-    .tag button { font-size: 14px; color: var(--teal); min-width: 22px; min-height: 22px; }
+    .tag button { font-size: var(--t16); color: var(--teal); min-width: 44px; min-height: 44px; }
 
     .add-btn {
       width: 100%; margin-top: 10px;
       min-height: 52px; border-radius: 16px;
-      background: linear-gradient(180deg, #FF6A5A, var(--coral-deep));
-      color: #fff; font-size: 17px; font-weight: 800;
+      background: #CF3D2C;
+      color: #fff; font-size: var(--t16); font-weight: 800;
       box-shadow: 0 10px 22px rgba(207, 61, 44, 0.26);
       transition: transform .15s, box-shadow .15s, filter .15s;
     }
     .add-btn:disabled { opacity: 0.4; box-shadow: none; }
     .add-btn:not(:disabled):active { transform: scale(0.98); box-shadow: 0 6px 14px rgba(207, 61, 44, 0.2); }
-    .add-btn.edit { background: linear-gradient(180deg, #2A9A8F, #176860); box-shadow: 0 10px 22px rgba(26,111,104,0.28); }
+    .add-btn.edit { background: #14684A; box-shadow: 0 10px 22px rgba(20,104,74,0.28); }
     .cancel-edit {
-      width: 100%; margin-top: 6px; min-height: 42px; font-weight: 700; color: var(--muted);
+      width: 100%; margin-top: 6px; min-height: 44px; font-weight: 700; color: var(--muted);
       display: none;
     }
     .cancel-edit.show { display: block; }
@@ -228,7 +239,7 @@
     }
     .empty .big { font-size: 28px; margin-bottom: 8px; }
     .empty strong { color: var(--ink); font-weight: 800; display: block; font-size: 16px; margin-bottom: 4px; }
-    .howto { font-size: 13.5px; font-weight: 500; }
+    .howto { font-size: var(--t14); font-weight: 500; }
 
     .item {
       display: grid;
@@ -239,27 +250,32 @@
       animation: rise .28s ease;
     }
     .item:last-child { border-bottom: 0; padding-bottom: 2px; }
-    .item .name { font-weight: 800; font-size: 16px; }
-    .item .meta { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.45; }
+    .item .name { font-weight: 800; font-size: var(--t16); }
+    .item .meta { font-size: var(--t14); color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.45; }
     .item .prices { text-align: left; }
-    .item .prices .ils { font-weight: 800; font-size: 18px; }
-    .item .prices .usd { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .item-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
-    .buy-btn, .icon-btn {
-      min-height: 44px; border-radius: 14px; font-weight: 700; font-size: 14px;
+    .item .prices .ils { font-weight: 800; font-size: var(--t20); font-variant-numeric: tabular-nums; }
+    .item .prices .usd { font-size: var(--t12); color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .item-actions { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+    .buy-btn, .icon-btn, .del-btn {
+      min-height: 44px; border-radius: 14px; font-weight: 700; font-size: var(--t14);
       padding: 0 14px; border: 1.5px solid var(--line); background: #FFF8F5;
       transition: background .18s, color .18s, border-color .18s, transform .15s;
     }
     .buy-btn { flex: 1; color: var(--muted); }
-    .buy-btn.on { background: var(--green-soft); color: var(--green); border-color: #BDE8D3; }
+    .buy-btn.on { background: var(--green-soft); color: #14684A; border-color: #BDE8D3; }
     .icon-btn { min-width: 44px; color: var(--muted); }
+    .actions-gap { flex: 1; min-width: 12px; }
+    .del-btn {
+      min-width: 44px;
+      color: #CF3D2C; border-color: #E8B4AC; background: #FDE4DE;
+    }
     .buy-btn:active, .icon-btn:active, .chip:active { transform: scale(0.96); }
 
     .day-head {
       width: 100%; display: flex; justify-content: space-between; align-items: center;
-      min-height: 48px; font-weight: 800; font-size: 15px; padding: 4px 0;
+      min-height: 48px; font-weight: 800; font-size: var(--t16); padding: 4px 0;
     }
-    .day-head .amt { color: var(--muted); font-weight: 700; font-size: 13px; }
+    .day-head .amt { color: var(--muted); font-weight: 700; font-size: var(--t14); font-variant-numeric: tabular-nums; }
     .hist-card .items { display: none; }
     .hist-card.open .items { display: block; }
 
@@ -274,14 +290,14 @@
     .tips summary {
       list-style: none; cursor: pointer;
       min-height: 48px; display: flex; align-items: center; justify-content: space-between;
-      font-weight: 800; font-size: 14.5px;
+      font-weight: 800; font-size: var(--t16);
     }
     .tips summary::-webkit-details-marker { display: none; }
     .tips summary::after { content: "＋"; color: var(--muted); font-weight: 700; }
     .tips[open] summary::after { content: "–"; }
     .tips .body { padding: 0 0 14px; color: var(--ink); }
     .tips ul { margin: 0; padding: 0 18px 0 0; }
-    .tips li { font-size: 13.5px; font-weight: 500; line-height: 1.55; margin: 8px 0; color: #4A332E; }
+    .tips li { font-size: var(--t14); font-weight: 500; line-height: 1.55; margin: 8px 0; color: #4A332E; }
 
     .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -292,10 +308,11 @@
     }
     .dock-live { padding: 10px 16px 8px; border-bottom: 1px solid var(--line); }
     .dock-live.hidden { display: none; }
-    .hero-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .hero-label { font-size: var(--t12); font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
     .hero-ils {
-      font-size: 44px; font-weight: 900; letter-spacing: -0.045em;
+      font-size: var(--t36); font-weight: 900; letter-spacing: -0.045em;
       line-height: 1.02; margin: 1px 0 2px;
+      font-variant-numeric: tabular-nums;
     }
     .hero-ils.pop { animation: pop .28s ease; }
     @keyframes pop {
@@ -303,8 +320,12 @@
       40% { transform: scale(1.045); }
       100% { transform: scale(1); }
     }
-    .hero-sub { font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+    .hero-sub {
+      display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline;
+      font-size: var(--t14); font-weight: 600; color: var(--muted); line-height: 1.4;
+    }
     .hero-sub .usd { font-weight: 800; color: var(--ink); }
+    .hero-sub .chunk { white-space: nowrap; }
     .badge {
       display: inline-block; margin-top: 6px;
       background: var(--green-soft); color: var(--green);
@@ -312,21 +333,25 @@
       font-size: 12px; font-weight: 700;
     }
     .badge.warn { background: var(--gold-soft); color: #8A6410; }
-    .badge.muted { background: #F4EBE6; color: var(--muted); }
+    .badge.muted { background: var(--gold-soft); color: #8A6410; }
     .dock .add-btn { margin-top: 10px; }
 
-    .footer { padding: 8px 16px calc(10px + var(--safe-b)); }
-    .foot-top { display: flex; justify-content: space-between; align-items: baseline; }
-    .foot-top .lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
-    .foot-top .cnt { font-size: 13px; font-weight: 700; color: var(--teal); }
-    .foot-ils { font-size: 36px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.06; }
-    .foot-usd { font-size: 15px; font-weight: 700; color: var(--muted); }
-    .foot-save { margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--gold); }
-
-    body.has-live .footer { padding: 7px 16px calc(8px + var(--safe-b)); }
-    body.has-live .foot-ils { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-    body.has-live .foot-usd, body.has-live .foot-save { display: inline; font-size: 12px; margin-right: 8px; }
-    body.has-live .foot-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+    .footer { padding: 0 16px var(--safe-b); }
+    .foot-bar {
+      width: 100%; min-height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: var(--t16); font-weight: 800; text-align: right;
+    }
+    .foot-bar .chevron {
+      flex-shrink: 0; color: var(--muted); font-size: var(--t20); line-height: 1;
+      transition: transform .2s;
+    }
+    .footer.open .foot-bar .chevron { transform: rotate(-90deg); }
+    .foot-details { display: none; padding: 0 0 12px; }
+    .footer.open .foot-details { display: block; }
+    .foot-ils { font-size: var(--t36); font-weight: 900; letter-spacing: -0.04em; line-height: 1.06; font-variant-numeric: tabular-nums; }
+    .foot-usd { font-size: var(--t14); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .foot-save { margin-top: 2px; font-size: var(--t14); font-weight: 700; color: #8A6410; }
 
     .sheet-bg {
       position: fixed; inset: 0; background: rgba(42,24,20,0.35);
@@ -352,13 +377,63 @@
     .ghost:active { transform: scale(0.98); }
     .install {
       background: var(--gold-soft); border-radius: 16px; padding: 12px 14px;
-      margin-bottom: 14px; font-size: 13px; font-weight: 600; line-height: 1.45;
+      margin-bottom: 14px; font-size: var(--t14); font-weight: 600; line-height: 1.45;
       display: none; align-items: flex-start; gap: 8px;
     }
     .install.show { display: flex; }
-    .install button { margin-right: auto; color: var(--muted); font-weight: 800; min-width: 36px; min-height: 36px; }
-    .attr { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.5; }
+    .install button { margin-right: auto; color: var(--muted); font-weight: 800; min-width: 44px; min-height: 44px; }
+    .attr { font-size: var(--t12); color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.5; }
     .attr a { color: var(--teal); }
+
+    .more-discounts { display: none; margin-top: 8px; }
+    .more-discounts.open { display: block; }
+    .extra-toggle {
+      min-height: 44px; padding: 0 4px; margin-top: 4px;
+      font-size: var(--t14); font-weight: 700; color: var(--teal);
+    }
+    .extra-wrap { display: none; margin-top: 4px; }
+    .extra-wrap.open { display: flex; }
+
+    bdi.amt, .amt, .hero-ils, .foot-ils, .item .prices .ils, .item .prices .usd, .hero-sub .usd {
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+
+    button:focus-visible,
+    .chip:focus-visible,
+    .switch:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    .cam-btn:focus-visible,
+    .add-btn:focus-visible,
+    .foot-bar:focus-visible,
+    .extra-toggle:focus-visible,
+    .ghost:focus-visible,
+    .icon-btn:focus-visible,
+    .del-btn:focus-visible,
+    .buy-btn:focus-visible,
+    .tag button:focus-visible {
+      outline: 2px solid #CF3D2C;
+      outline-offset: 2px;
+    }
+
+    .undo-toast {
+      position: fixed; left: 16px; right: 16px; z-index: 30;
+      bottom: calc(72px + var(--safe-b) + 8px);
+      background: var(--ink); color: #fff;
+      border-radius: 14px; min-height: 48px;
+      padding: 4px 8px 4px 16px;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: var(--t16); font-weight: 700;
+      box-shadow: 0 8px 24px rgba(42,24,20,0.22);
+    }
+    body.has-live .undo-toast { bottom: calc(256px + var(--safe-b) + 8px); }
+    body.has-live.no-buys .undo-toast { bottom: calc(200px + var(--safe-b) + 8px); }
+    .undo-toast.show { display: flex; }
+    .undo-toast button {
+      min-height: 44px; min-width: 72px; padding: 0 12px;
+      color: #fff; font-weight: 800; text-decoration: underline;
+    }
 
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) {
@@ -386,7 +461,7 @@
     <button type="button" id="dismissInstall" aria-label="סגירה">✕</button>
   </div>
 
-  <section class="card">
+  <section class="card form-card">
     <div class="card-title"><span id="formTitle">פריט חדש</span></div>
     <label class="field">
       <span class="lbl">שם הפריט (רשות)</span>
@@ -402,15 +477,17 @@
     <div class="field">
       <span class="lbl">הנחה</span>
       <div class="chips" id="discChips"></div>
-      <div class="custom-row pair">
-        <div class="mini">
+      <div class="more-discounts" id="moreDiscounts">
+        <div class="chips" id="moreChips"></div>
+        <div class="custom-row">
           <input type="text" inputmode="decimal" id="discCustom" placeholder="אחוז אחר" autocomplete="off">
           <span class="suffix">%</span>
         </div>
-        <div class="mini">
-          <input type="text" inputmode="decimal" id="extra" placeholder="הנחה נוספת" autocomplete="off">
-          <span class="suffix">%</span>
-        </div>
+      </div>
+      <button type="button" class="extra-toggle" id="extraToggle" aria-expanded="false">+ הנחה נוספת</button>
+      <div class="custom-row extra-wrap" id="extraWrap">
+        <input type="text" inputmode="decimal" id="extra" placeholder="למשל 20" autocomplete="off">
+        <span class="suffix">%</span>
       </div>
     </div>
     <div class="toggle-row">
@@ -457,24 +534,31 @@
       <div class="hero-ils" id="liveIls">₪0.00</div>
       <div class="hero-sub">
         <span class="usd" id="liveUsd">$0.00</span>
-        · אחרי הנחה <span id="liveAfter">$0.00</span>
-        · <span id="liveTaxLbl">מס NYC 8.875%</span> <span id="liveTax">$0.00</span>
+        <span class="chunk">אחרי הנחה <span id="liveAfter">$0.00</span></span>
+        <span class="chunk" dir="ltr"><span id="liveTaxLbl">NYC 8.875%</span> <span id="liveTax">$0.00</span></span>
       </div>
       <div id="liveBadge"></div>
       <button type="button" class="add-btn" id="addBtn" disabled>הוסיפו לרשימה</button>
       <button type="button" class="cancel-edit" id="cancelEdit">ביטול עריכה</button>
     </div>
-    <footer class="footer">
-      <div class="foot-top">
-        <span class="lbl">סיכום הקניות של היום</span>
-        <span class="cnt" id="footCount">0 פריטים</span>
-      </div>
-      <div class="foot-ils" id="footIls">₪0.00</div>
-      <div class="foot-meta">
-        <span class="foot-usd" id="footUsd">$0.00</span>
-        <span class="foot-save" id="footSave"></span>
+    <footer class="footer" id="footer">
+      <button type="button" class="foot-bar" id="footBar" aria-expanded="false" aria-controls="footDetails">
+        <span id="footBarText">היום ₪0.00 · 0 פריטים</span>
+        <span class="chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="foot-details" id="footDetails">
+        <div class="foot-ils" id="footIls">₪0.00</div>
+        <div class="foot-meta">
+          <span class="foot-usd" id="footUsd">$0.00</span>
+          <span class="foot-save" id="footSave"></span>
+        </div>
       </div>
     </footer>
+  </div>
+
+  <div class="undo-toast" id="undoToast" role="status">
+    <span>נמחק</span>
+    <button type="button" id="undoBtn">ביטול</button>
   </div>
 
   <div class="sheet-bg" id="sheetBg"></div>
@@ -513,6 +597,8 @@
   const KEY = "nyc-shop-v1";
   const TZ = "America/New_York";
   const DISCOUNTS = [10, 20, 25, 30, 40, 50, 60, 70];
+  const COMMON = [20, 30, 50];
+  const MORE = [10, 25, 40, 60, 70];
   const FEE_CHIPS = [2, 2.5, 3];
   const TESSERACT_SRC = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
 
@@ -530,7 +616,11 @@
     formTitle: $("formTitle"), cancelEdit: $("cancelEdit"), installTip: $("installTip"),
     suggestWrap: $("suggestWrap"), suggestChips: $("suggestChips"),
     ocrStatus: $("ocrStatus"), ocrStatusText: $("ocrStatusText"),
-    appliedTags: $("appliedTags"), signPhoto: $("signPhoto")
+    appliedTags: $("appliedTags"), signPhoto: $("signPhoto"),
+    moreDiscounts: $("moreDiscounts"), moreChips: $("moreChips"),
+    extraToggle: $("extraToggle"), extraWrap: $("extraWrap"),
+    footer: $("footer"), footBar: $("footBar"), footBarText: $("footBarText"),
+    undoToast: $("undoToast"), undoBtn: $("undoBtn")
   };
 
   let state = {
@@ -540,10 +630,16 @@
     discount: 0,
     dollarOff: 0,
     saleNow: null,
-    editingId: null
+    editingId: null,
+    moreOpen: false,
+    extraOpen: false,
+    summaryOpen: false
   };
   let lastIlsText = "";
   let tessLoader = null;
+  let undoTimer = null;
+  let undoItem = null;
+  let undoIndex = -1;
 
   window.parseSaleSign = parseSaleSign;
 
@@ -585,6 +681,8 @@
   function fmtILS(n) {
     return "₪" + (Number(n) || 0).toLocaleString("he-IL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+  function bdiUSD(n) { return '<bdi class="amt">' + fmtUSD(n) + "</bdi>"; }
+  function bdiILS(n) { return '<bdi class="amt">' + (n == null ? "₪—" : fmtILS(n)) + "</bdi>"; }
   function effectiveRate() {
     const base = state.fx.rate;
     if (!base) return null;
@@ -684,38 +782,58 @@
     };
   }
 
-  function renderChips() {
-    const wrap = $("discChips");
-    wrap.innerHTML = "";
-    const customOn = els.discCustom.value.trim() !== "";
-    DISCOUNTS.forEach((d) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip" + (!customOn && state.discount === d ? " on" : "");
-      b.textContent = d + "%";
-      b.addEventListener("click", () => {
-        state.discount = (state.discount === d && !customOn) ? 0 : d;
-        els.discCustom.value = "";
-        state.saleNow = null;
-        renderChips();
-        renderLive();
-        renderApplied();
-      });
-      wrap.appendChild(b);
-    });
-    const zero = document.createElement("button");
-    zero.type = "button";
-    zero.className = "chip" + (!customOn && state.discount === 0 && !state.saleNow ? " on" : "");
-    zero.textContent = "בלי";
-    zero.addEventListener("click", () => {
-      state.discount = 0;
+  function makeDiscChip(d, label, customOn) {
+    const selected = !customOn && state.discount === d && (d !== 0 || !state.saleNow);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (selected ? " on" : "");
+    b.textContent = label;
+    b.setAttribute("aria-pressed", selected ? "true" : "false");
+    b.addEventListener("click", () => {
+      state.discount = (state.discount === d && !customOn && d !== 0) ? 0 : d;
+      if (d === 0) state.discount = 0;
       els.discCustom.value = "";
       state.saleNow = null;
       renderChips();
       renderLive();
       renderApplied();
     });
-    wrap.appendChild(zero);
+    return b;
+  }
+  function syncDiscountUI() {
+    els.moreDiscounts.classList.toggle("open", state.moreOpen);
+    els.extraWrap.classList.toggle("open", state.extraOpen);
+    els.extraToggle.setAttribute("aria-expanded", state.extraOpen ? "true" : "false");
+    els.extraToggle.textContent = state.extraOpen ? "הנחה נוספת" : "+ הנחה נוספת";
+  }
+  function ensureDiscountVisible() {
+    const customOn = els.discCustom.value.trim() !== "";
+    const d = customOn ? parseNum(els.discCustom.value) : state.discount;
+    if (customOn || (d && !COMMON.includes(d))) state.moreOpen = true;
+    if (parseNum(els.extra.value) > 0) state.extraOpen = true;
+    syncDiscountUI();
+  }
+  function renderChips() {
+    const customOn = els.discCustom.value.trim() !== "";
+    const wrap = $("discChips");
+    wrap.innerHTML = "";
+    wrap.appendChild(makeDiscChip(0, "בלי", customOn));
+    COMMON.forEach((d) => wrap.appendChild(makeDiscChip(d, d + "%", customOn)));
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "chip more" + (state.moreOpen ? " on" : "");
+    moreBtn.textContent = "עוד…";
+    moreBtn.setAttribute("aria-pressed", state.moreOpen ? "true" : "false");
+    moreBtn.setAttribute("aria-expanded", state.moreOpen ? "true" : "false");
+    moreBtn.addEventListener("click", () => {
+      state.moreOpen = !state.moreOpen;
+      renderChips();
+    });
+    wrap.appendChild(moreBtn);
+    const more = els.moreChips;
+    more.innerHTML = "";
+    MORE.forEach((d) => more.appendChild(makeDiscChip(d, d + "%", customOn)));
+    syncDiscountUI();
   }
 
   function renderFeeChips() {
@@ -724,7 +842,9 @@
     FEE_CHIPS.forEach((p) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "chip" + (Number(state.fee.percent) === p ? " on" : "");
+      const on = Number(state.fee.percent) === p;
+      b.className = "chip" + (on ? " on" : "");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
       b.textContent = p + "%";
       b.addEventListener("click", () => {
         state.fee.percent = p;
@@ -760,9 +880,11 @@
       state.discount = s.value;
       els.discCustom.value = DISCOUNTS.includes(s.value) ? "" : String(s.value);
       state.saleNow = null;
+      if (!COMMON.includes(s.value)) state.moreOpen = true;
     } else if (s.type === "extra") {
       els.extra.value = String(s.value);
       state.saleNow = null;
+      state.extraOpen = true;
     } else if (s.type === "dollarOff") {
       state.dollarOff = s.value;
       state.saleNow = null;
@@ -794,28 +916,28 @@
     }
     const c = calc(inp.price, inp.discount, inp.extra, inp.clothing, inp.dollarOff, inp.saleNow);
     els.live.classList.remove("hidden");
-    els.liveAfter.textContent = fmtUSD(c.after);
-    els.liveTax.textContent = fmtUSD(c.tax);
-    els.liveUsd.textContent = fmtUSD(c.totalUSD);
+    els.liveAfter.innerHTML = bdiUSD(c.after);
+    els.liveTax.innerHTML = bdiUSD(c.tax);
+    els.liveUsd.innerHTML = bdiUSD(c.totalUSD);
     const ils = toILS(c.totalUSD);
     const ilsText = ils == null ? "₪—" : fmtILS(ils);
     if (ilsText !== lastIlsText) {
-      els.liveIls.textContent = ilsText;
+      els.liveIls.innerHTML = bdiILS(ils);
       els.liveIls.classList.remove("pop");
       void els.liveIls.offsetWidth;
       els.liveIls.classList.add("pop");
       lastIlsText = ilsText;
     }
     if (inp.clothing && c.after >= LIMIT) {
-      els.liveTaxLbl.textContent = "מס NYC 8.875%";
-      els.liveBadge.innerHTML = '<span class="badge warn">המחיר אחרי הנחה הוא ' + fmtUSD(c.after) + " — המס עדיין חל</span>";
+      els.liveTaxLbl.textContent = "NYC 8.875%";
+      els.liveBadge.innerHTML = '<span class="badge warn">המחיר אחרי הנחה הוא ' + bdiUSD(c.after) + " — המס עדיין חל</span>";
     } else if (c.exempt) {
-      els.liveTaxLbl.textContent = "מס NYC";
+      els.liveTaxLbl.textContent = "NYC";
       els.liveBadge.innerHTML = '<span class="badge">פטור ממס NYC ✨</span>';
     } else {
-      els.liveTaxLbl.textContent = "מס NYC 8.875%";
+      els.liveTaxLbl.textContent = "NYC 8.875%";
       els.liveBadge.innerHTML = c.savedDiscount > 0
-        ? '<span class="badge muted">נחסכו ' + fmtUSD(c.savedDiscount) + " על ההנחה</span>"
+        ? '<span class="badge muted">נחסכו ' + bdiUSD(c.savedDiscount) + " על ההנחה</span>"
         : "";
     }
   }
@@ -842,7 +964,7 @@
       const ils = toILS(usd);
       return '<section class="card hist-card" data-day="' + d + '">' +
         '<button type="button" class="day-head"><span>' + formatHeDate(d) + "</span>" +
-        '<span class="amt">' + (ils == null ? fmtUSD(usd) : fmtILS(ils)) + " · " + bought.length + " קניות</span>" +
+        '<span class="amt">' + (ils == null ? bdiUSD(usd) : bdiILS(ils)) + " · " + bought.length + " קניות</span>" +
         '</button><div class="items">' + list.map(itemHtml).join("") + "</div></section>";
     }).join("");
     els.historyWrap.querySelectorAll(".day-head").forEach((btn) => {
@@ -856,21 +978,22 @@
     const bits = [];
     if (it.discount) bits.push(it.discount + "%");
     if (it.extra) bits.push("+" + it.extra + "% נוספת");
-    if (it.dollarOff) bits.push(fmtUSD(it.dollarOff) + " הנחה");
-    if (it.saleNow != null) bits.push("מחיר מכירה " + fmtUSD(it.saleNow));
-    if (it.clothing) bits.push(it.exempt ? "פטור ממס" : "בגד מעל $110");
+    if (it.dollarOff) bits.push(bdiUSD(it.dollarOff) + " הנחה");
+    if (it.saleNow != null) bits.push("מחיר מכירה " + bdiUSD(it.saleNow));
+    if (it.clothing) bits.push(it.exempt ? "פטור ממס" : "בגד מעל " + bdiUSD(110));
     const name = escapeHtml(it.name || "בלי שם");
     return '<div class="item" data-id="' + it.id + '">' +
       "<div><div class=\"name\">" + name + "</div>" +
-      "<div class=\"meta\">" + fmtUSD(it.price) + (bits.length ? " · " + bits.join(" · ") : "") +
-      "<br>אחרי הנחה " + fmtUSD(it.after) + " · מס " + fmtUSD(it.tax) + "</div></div>" +
-      "<div class=\"prices\"><div class=\"ils\">" + (ils == null ? "₪—" : fmtILS(ils)) + "</div>" +
-      "<div class=\"usd\">" + fmtUSD(it.totalUSD) + "</div></div>" +
+      "<div class=\"meta\">" + bdiUSD(it.price) + (bits.length ? " · " + bits.join(" · ") : "") +
+      "<br><span>אחרי הנחה " + bdiUSD(it.after) + "</span> · <span>מס " + bdiUSD(it.tax) + "</span></div></div>" +
+      "<div class=\"prices\"><div class=\"ils\">" + bdiILS(ils) + "</div>" +
+      "<div class=\"usd\">" + bdiUSD(it.totalUSD) + "</div></div>" +
       "<div class=\"item-actions\">" +
       "<button type=\"button\" class=\"buy-btn" + (it.bought ? " on" : "") + "\" data-act=\"buy\">" +
       (it.bought ? "קניתי ✓" : "לא קניתי") + "</button>" +
       "<button type=\"button\" class=\"icon-btn\" data-act=\"edit\" aria-label=\"עריכה\">✎</button>" +
-      "<button type=\"button\" class=\"icon-btn\" data-act=\"del\" aria-label=\"מחיקה\">✕</button>" +
+      "<span class=\"actions-gap\" aria-hidden=\"true\"></span>" +
+      "<button type=\"button\" class=\"del-btn\" data-act=\"del\" aria-label=\"מחיקה\">מחיקה</button>" +
       "</div></div>";
   }
 
@@ -889,6 +1012,9 @@
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  function countLabel(n) {
+    return n === 0 ? "0 פריטים" : (n === 1 ? "פריט אחד" : n + " פריטים");
+  }
   function renderSummary() {
     const today = todayYMD();
     const bought = state.items.filter((it) => it.date === today && it.bought);
@@ -898,11 +1024,14 @@
     const savedIls = toILS(saved);
     const n = bought.length;
     document.body.classList.toggle("no-buys", n === 0);
-    els.footCount.textContent = n === 0 ? "0 פריטים" : (n === 1 ? "פריט אחד" : n + " פריטים");
-    els.footUsd.textContent = fmtUSD(usd);
-    els.footIls.textContent = ils == null ? "₪—" : fmtILS(ils);
+    document.body.classList.toggle("summary-open", state.summaryOpen);
+    els.footer.classList.toggle("open", state.summaryOpen);
+    els.footBar.setAttribute("aria-expanded", state.summaryOpen ? "true" : "false");
+    els.footBarText.innerHTML = "היום " + bdiILS(ils) + " · " + countLabel(n);
+    els.footUsd.innerHTML = bdiUSD(usd);
+    els.footIls.innerHTML = bdiILS(ils);
     if (saved > 0) {
-      els.footSave.textContent = "נחסכו " + fmtUSD(saved) + (savedIls == null ? "" : " · " + fmtILS(savedIls));
+      els.footSave.innerHTML = "נחסכו " + bdiUSD(saved) + (savedIls == null ? "" : " · " + bdiILS(savedIls));
     } else {
       els.footSave.textContent = n ? "בלי הנחות היום" : "סמנו «קניתי» על מה שנרכש";
     }
@@ -986,10 +1115,30 @@
     save();
     renderAll();
   }
+  function hideUndo() {
+    if (undoTimer) { clearTimeout(undoTimer); undoTimer = null; }
+    undoItem = null;
+    undoIndex = -1;
+    els.undoToast.classList.remove("show");
+  }
   function deleteItem(id) {
-    if (!confirm("למחוק את הפריט מהרשימה?")) return;
+    hideUndo();
+    const idx = state.items.findIndex((x) => x.id === id);
+    if (idx < 0) return;
+    undoItem = state.items[idx];
+    undoIndex = idx;
     state.items = state.items.filter((x) => x.id !== id);
-    if (state.editingId === id) stopEdit();
+    if (state.editingId === id) { stopEdit(); clearForm(); }
+    save();
+    renderAll();
+    els.undoToast.classList.add("show");
+    undoTimer = setTimeout(hideUndo, 5000);
+  }
+  function undoDelete() {
+    if (!undoItem) return;
+    const insertAt = Math.min(undoIndex, state.items.length);
+    state.items.splice(insertAt, 0, undoItem);
+    hideUndo();
     save();
     renderAll();
   }
@@ -1009,6 +1158,7 @@
     els.addBtn.textContent = "עדכנו פריט";
     els.addBtn.classList.add("edit");
     els.cancelEdit.classList.add("show");
+    ensureDiscountVisible();
     renderChips();
     renderApplied();
     renderLive();
@@ -1153,6 +1303,15 @@
     });
     els.addBtn.addEventListener("click", addOrUpdate);
     els.cancelEdit.addEventListener("click", () => { stopEdit(); clearForm(); renderAll(); });
+    els.extraToggle.addEventListener("click", () => {
+      state.extraOpen = !state.extraOpen;
+      syncDiscountUI();
+    });
+    els.footBar.addEventListener("click", () => {
+      state.summaryOpen = !state.summaryOpen;
+      renderSummary();
+    });
+    els.undoBtn.addEventListener("click", undoDelete);
     els.price.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); if (!els.addBtn.disabled) addOrUpdate(); }
     });
