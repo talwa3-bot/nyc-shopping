@@ -51,14 +51,14 @@
         radial-gradient(700px 420px at 90% 110%, #F8C9C2 0%, transparent 46%),
         var(--bg);
       min-height: 100dvh;
-      padding: calc(12px + var(--safe-t)) 16px calc(72px + var(--safe-b));
+      padding: calc(12px + var(--safe-t)) 16px calc(96px + var(--safe-b));
     }
-    body.has-live { padding-bottom: calc(256px + var(--safe-b)); }
-    body.has-live.no-buys { padding-bottom: calc(200px + var(--safe-b)); }
+    body.has-live { padding-bottom: calc(280px + var(--safe-b)); }
+    body.has-live.no-buys { padding-bottom: calc(224px + var(--safe-b)); }
     body.has-live.no-buys .footer { display: none; }
-    body.summary-open { padding-bottom: calc(168px + var(--safe-b)); }
-    body.has-live.summary-open { padding-bottom: calc(300px + var(--safe-b)); }
-    body.has-live.no-buys.summary-open { padding-bottom: calc(200px + var(--safe-b)); }
+    body.summary-open { padding-bottom: calc(192px + var(--safe-b)); }
+    body.has-live.summary-open { padding-bottom: calc(324px + var(--safe-b)); }
+    body.has-live.no-buys.summary-open { padding-bottom: calc(224px + var(--safe-b)); }
     body.has-live > .form-card { margin-bottom: 96px; }
     button, input, summary { font-family: inherit; }
     button { cursor: pointer; border: 0; background: none; color: inherit; }
@@ -411,10 +411,60 @@
     .icon-btn:focus-visible,
     .del-btn:focus-visible,
     .buy-btn:focus-visible,
-    .tag button:focus-visible {
+    .tag button:focus-visible,
+    .install-btn:focus-visible,
+    .close-install:focus-visible {
       outline: 2px solid #CF3D2C;
       outline-offset: 2px;
     }
+
+    .install-btn {
+      width: 100%; min-height: 52px; border-radius: 16px;
+      border: 1.5px solid #E2B8A8;
+      background: linear-gradient(180deg, #FFF8F4 0%, #FDE8E0 100%);
+      color: var(--ink); font-weight: 800; font-size: var(--t16);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin: 4px 0 8px; box-shadow: 0 6px 16px rgba(207, 61, 44, 0.08);
+      transition: transform .15s, background .15s;
+    }
+    .install-btn:active { transform: scale(0.98); }
+    .install-btn svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--coral); }
+    .install-btn[hidden] { display: none !important; }
+
+    .credit {
+      text-align: center;
+      font-size: 12px; font-weight: 600;
+      color: #5C433C; /* 7.9:1 on #F7EEE8, AA at 12px */
+      line-height: 1.4;
+      margin: 4px 0 12px;
+      padding: 4px 8px 8px;
+    }
+    .credit bdi { unicode-bidi: isolate; }
+
+    .install-steps { list-style: none; padding: 0; margin: 0 0 16px; }
+    .install-steps li {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 0; border-bottom: 1px solid var(--line);
+    }
+    .install-steps li:last-child { border-bottom: 0; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--coral-soft); color: var(--coral);
+      font-weight: 800; font-size: var(--t14);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .step-title { font-weight: 800; font-size: var(--t16); line-height: 1.35; }
+    .step-hint { font-weight: 500; font-size: var(--t14); color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .step-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .share-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #F2F2F7; border: 1px solid #D1D1D6;
+      color: #007AFF; flex-shrink: 0;
+    }
+    .share-badge svg { width: 22px; height: 22px; }
+    .install-note { font-size: var(--t16); font-weight: 600; line-height: 1.55; margin: 4px 0 18px; }
 
     .undo-toast {
       position: fixed; left: 16px; right: 16px; z-index: 30;
@@ -453,11 +503,6 @@
       <strong id="rateValue">טוענים את השער…</strong>
       <span id="rateMeta"></span>
     </button>
-  </div>
-
-  <div class="install" id="installTip">
-    <div>כדי לפתוח כמו אפליקציה באייפון: לחצו על שיתוף, ואז Add to Home Screen.</div>
-    <button type="button" id="dismissInstall" aria-label="סגירה">✕</button>
   </div>
 
   <section class="card form-card">
@@ -527,6 +572,16 @@
     </div>
   </details>
 
+  <button type="button" class="install-btn" id="installBtn">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="2.5" width="10" height="19" rx="2.2"/>
+      <path d="M12 7.2v6.8M9.4 11.6 12 14.3l2.6-2.7"/>
+      <circle cx="12" cy="18.7" r="0.7" fill="currentColor" stroke="none"/>
+    </svg>
+    הורדה לטלפון
+  </button>
+  <p class="credit"><bdi dir="ltr">© 2026 Tal Wallenstein, CPA</bdi></p>
+
   <div class="dock">
     <div class="dock-live hidden" id="live">
       <div class="hero-label">הסכום לתשלום</div>
@@ -589,6 +644,13 @@
     <p class="attr">שערים מ-<a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>, עם גיבוי Frankfurter. מס NYC 8.875%. פטור בגדים ונעליים מתחת ל-$110 לפי <a href="https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing_and_footwear.htm" target="_blank" rel="noopener">רשות המסים של ניו יורק</a>.</p>
   </div>
 
+  <div class="sheet" id="installSheet" role="dialog" aria-label="הורדה לטלפון" aria-modal="true">
+    <div class="grab"></div>
+    <h2 id="installSheetTitle">הורדה לטלפון</h2>
+    <div id="installSheetBody"></div>
+    <button type="button" class="ghost close-install" id="closeInstallSheet">הבנתי</button>
+  </div>
+
 <script>
 (function () {
   const TAX = 0.08875;
@@ -619,7 +681,7 @@
     rateValue: $("rateValue"), rateMeta: $("rateMeta"), todayLabel: $("todayLabel"),
     sheet: $("sheet"), sheetBg: $("sheetBg"), sheetRateInfo: $("sheetRateInfo"),
     manualRate: $("manualRate"), feeOn: $("feeOn"), feeCustom: $("feeCustom"),
-    formTitle: $("formTitle"), cancelEdit: $("cancelEdit"), installTip: $("installTip"),
+    formTitle: $("formTitle"), cancelEdit: $("cancelEdit"),
     suggestWrap: $("suggestWrap"), suggestChips: $("suggestChips"),
     ocrStatus: $("ocrStatus"), ocrStatusText: $("ocrStatusText"),
     appliedTags: $("appliedTags"), signPhoto: $("signPhoto"), camBtn: $("camBtn"),
@@ -1343,9 +1405,83 @@
     if (!state.fx.rate) els.rateMeta.textContent = "לא הצלחנו לעדכן, נסו שוב";
   }
 
+  function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches
+      || window.navigator.standalone === true;
+  }
+  function isIOS() {
+    const ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function isIOSSafari() {
+    const ua = navigator.userAgent || "";
+    if (!isIOS()) return false;
+    return /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|YaBrowser/i.test(ua);
+  }
+  const SHARE_ICON = `<span class="share-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 9.2H6.6A1.6 1.6 0 0 0 5 10.8v8.6A1.6 1.6 0 0 0 6.6 21h10.8a1.6 1.6 0 0 0 1.6-1.6v-8.6a1.6 1.6 0 0 0-1.6-1.6h-1.6"/><path d="M12 16V3.8M8.4 7.2 12 3.8l3.6 3.4"/></svg></span>`;
+
+  function closeSheets() {
+    els.sheet.classList.remove("on");
+    const inst = $("installSheet");
+    if (inst) inst.classList.remove("on");
+    els.sheetBg.classList.remove("on");
+  }
   function openSheet(on) {
-    els.sheet.classList.toggle("on", on);
-    els.sheetBg.classList.toggle("on", on);
+    if (on) {
+      const inst = $("installSheet");
+      if (inst) inst.classList.remove("on");
+      els.sheet.classList.add("on");
+      els.sheetBg.classList.add("on");
+    } else closeSheets();
+  }
+  function installSheetHtml() {
+    if (isIOS() && !isIOSSafari()) {
+      return '<p class="install-note">באפליקציית הדפדפן הזו אי אפשר להוסיף למסך הבית. פתחו את העמוד ב-Safari, ואז לחצו שוב על «הורדה לטלפון».</p>';
+    }
+    if (isIOS()) {
+      return '<ol class="install-steps">'
+        + '<li><span class="step-num">1</span><div><div class="step-title">לחצו על שיתוף</div><div class="step-hint step-row">הסמל בתחתית Safari, ריבוע עם חץ למעלה ' + SHARE_ICON + '</div></div></li>'
+        + '<li><span class="step-num">2</span><div><div class="step-title">הוסף למסך הבית</div><div class="step-hint">גללו בתפריט ובחרו את האפשרות הזו</div></div></li>'
+        + '<li><span class="step-num">3</span><div><div class="step-title">הוסף</div><div class="step-hint">אשרו בפינה למעלה</div></div></li>'
+        + '</ol>';
+    }
+    return '<p class="install-note">בתפריט הדפדפן בחרו «הוספה למסך הבית» או Install app. אחרי ההתקנה האפליקציה נפתחת כמו אפליקציה רגילה, גם בלי אינטרנט.</p>';
+  }
+  function openInstallSheet() {
+    els.sheet.classList.remove("on");
+    $("installSheetBody").innerHTML = installSheetHtml();
+    $("installSheet").classList.add("on");
+    els.sheetBg.classList.add("on");
+  }
+  function syncInstallButton() {
+    const btn = $("installBtn");
+    if (!btn) return;
+    btn.hidden = isStandalone();
+  }
+
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    syncInstallButton();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    syncInstallButton();
+  });
+  async function onInstallClick() {
+    if (isStandalone()) { syncInstallButton(); return; }
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+      } catch (err) {}
+      deferredPrompt = null;
+      syncInstallButton();
+      return;
+    }
+    openInstallSheet();
   }
 
   function bind() {
@@ -1393,10 +1529,8 @@
       const n = parseNum(els.feeCustom.value);
       if (Number.isFinite(n) && n >= 0) { state.fee.percent = n; save(); renderFeeChips(); renderAll(); }
     });
-    $("dismissInstall").addEventListener("click", () => {
-      els.installTip.classList.remove("show");
-      localStorage.setItem("nyc-shop-install-dismissed", "1");
-    });
+    $("installBtn").addEventListener("click", onInstallClick);
+    $("closeInstallSheet").addEventListener("click", closeSheets);
     $("camBtn").addEventListener("click", async () => {
       if (isOffline() && !(await ocrAssetsCached())) {
         showOcr(OCR_NEED_NET, true);
@@ -1440,9 +1574,7 @@
   bind();
   renderFeeChips();
   renderAll();
-  if (!localStorage.getItem("nyc-shop-install-dismissed") && !window.navigator.standalone) {
-    els.installTip.classList.add("show");
-  }
+  syncInstallButton();
   focusPrice();
   syncCamButton();
   registerSW();

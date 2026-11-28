@@ -1,7 +1,7 @@
 /* קניות ניו יורק — service worker
    Bump CACHE_VERSION whenever shell files (index.html, icons, manifest) change,
    so the new version is precached and used on the next open. */
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const SHELL_CACHE = "nyc-shop-shell-" + CACHE_VERSION;
 const OCR_CACHE = "nyc-shop-ocr-v1";
 
