@@ -1,0 +1,31 @@
+{
+  "name": "קניות ניו יורק",
+  "short_name": "קניות NY",
+  "dir": "rtl",
+  "lang": "he",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6F0",
+  "theme_color": "#FFF6F0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/png;base64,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",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
